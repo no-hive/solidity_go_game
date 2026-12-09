@@ -36,13 +36,14 @@ function renderPlayer(index, address){
     });
   }
 }
-function showAccount(address){account=address || null;$('walletButton').textContent=account?`${account.slice(0,6)}…${account.slice(-4)}`:'Connect wallet';$('disconnectButton').hidden=!account;$('walletMessage').textContent=''}
+function showAccount(address){account=address || null;$('walletButton').textContent=account?`${account.slice(0,6)}…${account.slice(-4)}`:'Connect wallet';$('disconnectButton').hidden=!account;if(account)$('walletMessage').textContent=''}
 $('disconnectButton').onclick=async()=>{try{await disconnect(config);showAccount(null)}catch(error){$('walletMessage').textContent=error.shortMessage || error.message || 'Could not disconnect wallet.'}};
 $('walletButton').onclick=async()=>{
   if(account)return;
   const button=$('walletButton');
   button.disabled=true;
-  $('walletMessage').textContent='';
+  $('walletMessage').textContent='Waiting for your wallet. Check the extension for a connection request.';
+  const timeout=setTimeout(()=>{if(!account)$('walletMessage').textContent='The wallet is taking too long to respond. Open or restart the wallet extension, then reload this page.'},8000);
   try{
     const connectors=config.connectors;
     let connector=connectors.find(item=>item.id!=='injected');
@@ -57,7 +58,7 @@ $('walletButton').onclick=async()=>{
     if(getAccount(config).address){showAccount(getAccount(config).address);return}
     const rejected=error.code===4001 || error.cause?.code===4001 || /reject|denied/i.test(error.message||'');
     $('walletMessage').textContent=rejected?'Connection rejected in the wallet.':`Could not connect wallet: ${error.shortMessage || error.message || 'Unknown error'}`;
-  }finally{button.disabled=false}
+  }finally{clearTimeout(timeout);button.disabled=false}
 };
 watchAccount(config,{onChange:state=>showAccount(state.address)});
 reconnect(config).then(()=>showAccount(getAccount(config).address)).catch(()=>{});
