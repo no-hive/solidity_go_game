@@ -9,3 +9,5 @@
 .onchain-notice{border:1px solid var(--white);padding:15px;margin-bottom:-1px;color:var(--accent)}.onchain-notice span{color:var(--white)}.activity-list{border:1px solid var(--white);min-height:180px;padding:0 15px}.activity-list .entry:first-child,.activity-list .empty-state{border-top:0}.activity-list .entry:last-child{border-bottom:0}
 
 .workspace{padding-top:36px;padding-bottom:36px}.game-header{gap:10px}.players{margin-top:18px}.turn{margin:16px 0 10px}.join{margin-top:6px}.wallet-row{display:flex;gap:8px;margin-top:10px}.wallet-row .wallet{flex:1;min-width:0;margin:0}.disconnect{width:39px;flex:none;padding:0;font-size:18px}.disconnect[hidden]{display:none}.activity-column h1{margin-bottom:16px}.onchain-notice{padding:11px 15px}.entry summary{padding:12px 0}@media(max-width:900px){.workspace{padding:32px 0;gap:32px}}
+
+.disconnect:not([hidden]){display:flex;align-items:center;justify-content:center}
