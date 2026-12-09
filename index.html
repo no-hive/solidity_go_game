@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title>Go</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="workspace">
+    <section class="game-column" aria-label="Game of Go">
+      <div class="game-header">
+        <div class="game-number">Game <span id="gameId">#—</span></div>
+        <div class="actions"><button id="openGame">Select game</button><button id="newGame">⚄ New game</button></div>
+      </div>
+      <div class="players"><div><span>Player 1 · Black</span><strong id="player1">—</strong><button id="join1" class="join">Take seat</button></div><div><span>Player 2 · White</span><strong id="player2">—</strong><button id="join2" class="join">Take seat</button></div></div>
+      <div class="turn"><span class="stone small black" id="turnStone"></span><span>Turn: <strong id="turnText">Black</strong></span></div>
+      <div class="board-wrap"><div class="board" id="board" role="grid" aria-label="9 by 9 Go board"></div></div>
+      <div class="wallet-row"><button class="wallet" id="walletButton">Connect wallet</button><button class="disconnect" id="disconnectButton" aria-label="Disconnect wallet" title="Disconnect wallet" hidden>↗</button></div>
+      <p class="message" id="walletMessage" role="status"></p>
+    </section>
+    <section class="activity-column" aria-label="Move history">
+      <h1>Moves and transactions</h1>
+      <div class="onchain-notice">Onchain activity <span>· Demo</span></div>
+      <div class="activity-list" id="activityList"></div>
+    </section>
+  </main>
+  <dialog id="gameDialog"><form id="gameForm"><div class="dialog-head"><h2>Select game</h2><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div><label for="gameInput">Game number</label><input id="gameInput" inputmode="numeric" pattern="[0-9]+" required placeholder="Game number"><p class="message" id="dialogError" role="alert"></p><button type="submit">Open</button></form></dialog>
+  <dialog id="confirmDialog"><form id="confirmForm"><div class="dialog-head"><h2>Are you sure?</h2><button type="button" class="close" id="cancelConfirm" aria-label="Close">×</button></div><p>Save this game number if you want to return to it:</p><p><strong id="currentGameNumber"></strong></p><div class="confirm-actions"><button type="button" id="cancelConfirmAction">Cancel</button><button type="submit">Continue</button></div></form></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
